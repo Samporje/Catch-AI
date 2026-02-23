@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-badge">✨ Next-Gen Detection</div>
+    <h1>Catch-AI</h1>
+    <p class="subtitle">Is it Real 👤 or Fake 🤖? Find out instantly.</p>
+    <div class="floating-emojis">
+        <span class="emoji e1">🤖</span>
+        <span class="emoji e2">🧠</span>
+        <span class="emoji e3">👁️</span>
+        <span class="emoji e4">🎨</span>
+    </div>
+</div>
+
+<div class="features-grid">
+    <a href="/text" class="feature-card">
+        <div class="icon-wrapper"><i class="fa-solid fa-file-contract"></i></div>
+        <h2>Text Analysis</h2>
+        <p>Detect ChatGPT, Claude, & Gemini generated text.</p>
+        <div class="hover-emoji">📄</div>
+    </a>
+
+    <a href="/image" class="feature-card">
+        <div class="icon-wrapper"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h2>Image Scan</h2>
+        <p>Identify whether an image is AI-generated or real.</p>
+        <div class="hover-emoji">🖼️</div>
+    </a>
+
+    <a href="/video" class="feature-card">
+        <div class="icon-wrapper"><i class="fa-solid fa-film"></i></div>
+        <h2>Deepfake Video</h2>
+        <p>Analyze videos to detect deepfakes and synthetic faces.</p>
+        <div class="hover-emoji">🎬</div>
+    </a>
+</div>
+{% endblock %}

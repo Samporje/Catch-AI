@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+jinja2
+torch
+transformers
+opencv-python
+pillow
+numpy
+scipy
+accelerate
+tf-keras
+timm

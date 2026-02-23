@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="detector-container">
+    <h1>{{ type }} Detection</h1>
+
+    <div class="input-card" id="drop-zone">
+        {% if inputType == 'textarea' %}
+        <textarea id="text-input" placeholder="Paste an article, assignment, or ChatGPT response here…"></textarea>
+        {% else %}
+        <div class="upload-area">
+            <i class="fa-solid fa-cloud-arrow-up icon-wrapper"></i>
+            <p>Drag & Drop {{ type }} here or click to browse</p>
+            <input type="file" id="file-input" hidden accept="{{ accept }}">
+            <button class="btn-secondary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+        </div>
+        <div id="file-preview-container" style="display: none;">
+            <div class="preview-content">
+                <img id="preview-thumb" src="" alt="File Preview" style="display: none;">
+                <div class="file-info">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                    <p id="file-name"></p>
+                </div>
+            </div>
+            <button id="remove-file" class="btn-text">Remove</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <button id="analyze-btn" class="btn-primary" disabled>Analyze Content</button>
+
+    <!-- Loading Animation -->
+    <div id="loading-state" style="display: none;" class="status-container">
+        <div class="ai-scanner {{ type|lower }}-anim">
+            <div class="scan-line"></div>
+            <div class="pulse-ring"></div>
+        </div>
+        <p id="status-message">Initializing AI Models...</p>
+    </div>
+
+    <!-- Results -->
+    <div id="result-state" class="result-card" style="display: none;">
+        <div class="result-icon" id="result-icon"></div>
+        <h2 id="result-title"></h2>
+        <p id="result-desc"></p>
+
+        <div class="confidence-meter">
+            <div class="meter-bar">
+                <div class="meter-fill" id="meter-fill"></div>
+            </div>
+            <p>Confidence: <span id="confidence-score">0</span>%</p>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+    const DETECTOR_TYPE = "{{ type }}";
+</script>
+{% endblock %}
